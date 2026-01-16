@@ -1,0 +1,187 @@
+/* Print-Friendly Styles */
+@media print {
+  /* Hide unnecessary elements */
+  nav,
+  .glass-effect,
+  button,
+  .scroll-progress,
+  .back-to-top,
+  footer,
+  .testimonials,
+  .contact-form,
+  #lab,
+  #dna {
+    display: none !important;
+  }
+
+  /* Reset colors for print */
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  * {
+    color: black !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Page setup */
+  @page {
+    margin: 2cm;
+    size: A4;
+  }
+
+  /* Ensure content fits */
+  html, body {
+    width: 210mm;
+    height: 297mm;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+    page-break-inside: avoid;
+    font-weight: bold;
+    color: #000 !important;
+  }
+
+  p, li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Links */
+  a {
+    text-decoration: underline;
+    color: #000 !important;
+  }
+
+  a[href^="http"]:after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    font-style: italic;
+  }
+
+  /* Hero Section */
+  #home {
+    min-height: auto !important;
+    padding: 2cm 0 !important;
+    page-break-after: avoid;
+  }
+
+  #home h1 {
+    font-size: 32pt !important;
+    margin-bottom: 0.5cm !important;
+  }
+
+  #home p {
+    font-size: 14pt !important;
+    margin-bottom: 0.5cm !important;
+  }
+
+  /* Projects */
+  #archive {
+    page-break-before: always;
+  }
+
+  .project-card {
+    page-break-inside: avoid;
+    margin-bottom: 1cm;
+    border: 1px solid #000;
+    padding: 0.5cm;
+  }
+
+  /* Skills */
+  .skills-section {
+    page-break-before: always;
+  }
+
+  /* Experience Timeline */
+  .timeline-item {
+    page-break-inside: avoid;
+    margin-bottom: 0.8cm;
+    border-left: 2px solid #000;
+    padding-left: 0.5cm;
+  }
+
+  /* About Section */
+  #about {
+    page-break-before: always;
+  }
+
+  /* Contact Info */
+  .contact-info {
+    font-weight: bold;
+    margin: 0.5cm 0;
+  }
+
+  /* Hide decorative elements */
+  .gradient-text {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    color: #000 !important;
+  }
+
+  svg, img {
+    max-width: 100%;
+    page-break-inside: avoid;
+  }
+
+  /* Certification badges */
+  .cert-badge {
+    border: 1px solid #000;
+    padding: 0.2cm;
+    display: inline-block;
+    margin: 0.2cm;
+  }
+
+  /* Stats counter */
+  .stats-counter {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5cm;
+    page-break-inside: avoid;
+  }
+
+  .stat-item {
+    text-align: center;
+    border: 1px solid #000;
+    padding: 0.3cm;
+  }
+
+  /* Skill progress bars - show as text */
+  .skill-bar {
+    display: block !important;
+  }
+
+  .skill-bar::after {
+    content: " - " attr(data-level) "%";
+    font-weight: bold;
+  }
+
+  /* Force black text on everything */
+  .text-white,
+  .text-gray-300,
+  .text-gray-400,
+  .text-gray-500 {
+    color: #000 !important;
+  }
+
+  /* Remove animations */
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Print button styles (visible on screen only) */
+@media screen {
+  .print-button {
+    position: fixed;
+    bottom: 80px;
+    right: 8px;
+    z-index: 40;
+  }
+}

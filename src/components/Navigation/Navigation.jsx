@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import ThemeToggle from '../ThemeToggle/ThemeToggle';
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -75,14 +76,19 @@ const Navigation = () => {
           ))}
         </div>
 
-        {/* CTA Button */}
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="hidden md:block px-6 py-2 bg-gradient-to-r from-innovative-purple to-technical-cool rounded-full text-white font-medium text-sm shadow-lg hover:shadow-xl transition-shadow"
-        >
-          Get in Touch
-        </motion.button>
+        {/* Theme Toggle & CTA */}
+        <div className="hidden md:flex items-center gap-4">
+          <ThemeToggle />
+
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="px-6 py-2 bg-gradient-to-r from-innovative-purple to-technical-cool rounded-full text-white font-medium text-sm shadow-lg hover:shadow-xl transition-shadow"
+            onClick={() => scrollToSection('about')}
+          >
+            Get in Touch
+          </motion.button>
+        </div>
 
         {/* Mobile Menu Button */}
         <motion.button

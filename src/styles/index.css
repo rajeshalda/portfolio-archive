@@ -20,15 +20,45 @@
     @apply box-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply m-0 p-0 font-sans antialiased;
-    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
-    color: #f5f5f5;
+    @apply m-0 p-0 font-sans antialiased transition-colors duration-500;
     overflow-x: hidden;
   }
 
-  html {
-    scroll-behavior: smooth;
+  /* Dark Mode (Default) */
+  body {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+    color: #f5f5f5;
+  }
+
+  /* Light Mode */
+  html.light body {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    color: #1a1a1a;
+  }
+
+  /* Text colors for light mode */
+  html.light .text-gray-300 { color: #495057; }
+  html.light .text-gray-400 { color: #6c757d; }
+  html.light .text-gray-500 { color: #868e96; }
+  html.light .text-white { color: #212529; }
+
+  /* Glass effect for light mode */
+  html.light .glass-effect {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  /* Dark mode glass effect */
+  html.dark .glass-effect {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
 }
 

@@ -1,44 +1,59 @@
 import Navigation from './components/Navigation/Navigation';
 import Hero from './components/Hero/Hero';
+import StatsCounter from './components/Stats/StatsCounter';
 import ProjectPreview from './components/ProjectPreview/ProjectPreview';
-import ComingSoon from './components/ComingSoon/ComingSoon';
+import SkillsProgress from './components/Skills/SkillsProgress';
+import ExperienceTimeline from './components/Experience/ExperienceTimeline';
+import Testimonials from './components/Testimonials/Testimonials';
+import ContactForm from './components/Contact/ContactForm';
+import ScrollProgress from './components/ScrollProgress/ScrollProgress';
+import BackToTop from './components/BackToTop/BackToTop';
+import LoadingScreen from './components/LoadingScreen/LoadingScreen';
+import Certificates from './components/Certificates/Certificates';
+import SkillsRadar from './components/SkillsRadar/SkillsRadar';
+import PrintButton from './components/PrintButton/PrintButton';
+import ShareButtons from './components/ShareButtons/ShareButtons';
+import Skills3D from './components/Skills3D/Skills3D';
+import BlobCursor from './components/BlobCursor/BlobCursor';
+import GitHubStats from './components/GitHubStats/GitHubStats';
+import VideoIntro from './components/VideoIntro/VideoIntro';
+import EasterEggs from './components/EasterEggs/EasterEggs';
 import './styles/index.css';
+import './styles/print.css';
 
 function App() {
   return (
-    <div className="relative">
-      <Navigation />
+    <>
+      <LoadingScreen />
+      <BlobCursor />
+      <EasterEggs />
 
-      <main>
-        <Hero />
+      <div className="relative">
+        <ScrollProgress />
+        <Navigation />
 
-        <ProjectPreview />
+        <main>
+          <Hero />
 
-        <ComingSoon
-          id="lab"
-          title="Skills & Expertise"
-          description="Interactive visualization of my technical capabilities and certifications"
-          features={[
-            "Interactive skill tree showing technology relationships",
-            "Certification timeline and achievements",
-            "Hands-on lab projects and experiments",
-            "Technology stack visualizations",
-            "Continuous learning journey tracker"
-          ]}
-        />
+          <StatsCounter />
 
-        <ComingSoon
-          id="dna"
-          title="Work Experience"
-          description="Interactive timeline of my professional journey and achievements"
-          features={[
-            "Career timeline with key milestones",
-            "Company projects and contributions",
-            "Training and professional development",
-            "Team collaborations and leadership",
-            "Industry certifications and courses"
-          ]}
-        />
+          <ProjectPreview />
+
+          <Certificates />
+
+          <SkillsProgress />
+
+          <SkillsRadar />
+
+          <Skills3D />
+
+          <ExperienceTimeline />
+
+          <Testimonials />
+
+          <GitHubStats />
+
+          <VideoIntro />
 
         {/* About Section */}
         <section id="about" className="section-container">
@@ -115,13 +130,13 @@ function App() {
             </div>
 
             {/* About This Portfolio */}
-            <div className="glass-effect p-8 rounded-2xl text-center">
+            <div className="glass-effect p-8 rounded-2xl text-center mb-12">
               <h3 className="text-2xl font-bold mb-4">
                 <span className="gradient-text">About This Portfolio</span>
               </h3>
               <p className="text-gray-400 mb-6">
                 Built with modern web technologies to create an interactive, engaging experience.
-                This is Phase 1 - more 3D features and animations coming soon!
+                This portfolio showcases my technical skills and professional journey!
               </p>
               <div className="flex flex-wrap gap-3 justify-center">
                 <span className="px-4 py-2 bg-white/5 rounded-full text-sm text-gray-300">React</span>
@@ -131,6 +146,9 @@ function App() {
                 <span className="px-4 py-2 bg-white/5 rounded-full text-sm text-gray-300">Vite</span>
               </div>
             </div>
+
+            {/* Contact Form */}
+            <ContactForm />
           </div>
         </section>
       </main>
@@ -143,7 +161,17 @@ function App() {
           <p className="text-xs">Built with React, Three.js, Framer Motion & Tailwind CSS</p>
         </div>
       </footer>
-    </div>
+
+        {/* Back to Top Button */}
+        <BackToTop />
+
+        {/* Print Button */}
+        <PrintButton />
+
+        {/* Share Buttons */}
+        <ShareButtons />
+      </div>
+    </>
   );
 }
 
